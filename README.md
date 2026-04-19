@@ -63,10 +63,20 @@ docker-compose up -d
 -Contenedores huérfanos-> docker-compose down --remove-orphans
 
 ##Capturas
+
+###Nginx
 ![Nginx](img/Nginx.png)
+
+###phpMyAdmin
 ![phpMyAdmin](img/phpmyadmin.png)
+
+###Portainer
 ![Portainer](img/portainer.png)
+
+###cAdvisor
 ![cAdvisor](img/cAdvisor.png)
+
+###Wordpress
 ![Wordpress](img/wordpress.png)
 
 ##Autor
