@@ -62,5 +62,12 @@ docker-compose up -d
 -Error en nginx -> revisión de configuración
 -Contenedores huérfanos-> docker-compose down --remove-orphans
 
+##Capturas
+![Nginx](img/Nginx.png)
+![phpMyAdmin](img/phpmyadmin.png)
+![Portainer](img/portainer.png)
+![cAdvisor](img/cAdvisor.png)
+![Wordpress](img/wordpress.png)
+
 ##Autor
 Antonio Fernández Sánchez
