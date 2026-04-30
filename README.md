@@ -1,83 +1,96 @@
-#Infraestructura Docker - Proyecto ASIR#
+# 🚀 Infraestructura Web Dockerizada | Proyecto ASIR
 
-##Descripción
-Proyecto de despliegue de infraestructura web mediante Docker Compose, integrando servicios como Nginx, MySQL, Wordpress, phpMyAdmin, Portainer y cAdvisor,
-junto con automatización de tareas y medidas de seguridad.
+## 👨‍💻 Descripción del proyecto
 
-##Tecnologías utilizadas
--Docker/Docker Compose
--Nginx (reverse proxy)
--MySQL
--phpMyAdmin
--Wordpress
--Portainer
--cAdvisor
--Cron (automatización de backups)
--Certificados SSL
+Este proyecto consiste en el despliegue de una **infraestructura web completa basada en contenedores Docker**, simulando un entorno real de producción.
 
-##Arquitectura
-El sistema está compuesto por varios contenedores conectado por una red interna:
+El objetivo es aplicar conceptos de **administración de sistemas, redes, virtualización ligera y automatización**, integrando múltiples servicios web mediante Docker Compose.
 
--Nginx como proxy inverso
--Wordpress como servicio web
--MySQL como base de datos
--phpMyAdmin para administración de la base de datos
--Portainer para gestión de contenedores
--cAdvisor para monitorización del sistema
+---
 
-##Seguridad y automatización
--Configuración de certificados SSL para conexciones seguras
--Uso de variables de entorno (.env) para credenciales
--Automatización de copias de seguridad mediante cron
--Gestión de servicios en red interna para reducir exposición
+## 🧱 Arquitectura del sistema
 
-##Estado actual del proyecto
-Durante el desarrollo del proyecto se han implementado correctamente los servicios principales de la infraestructura. Sin embargo, la integración de algunos
-servicios con el proxy inverso (Wordpress y cAdvisor) presenta problemas de configuración que están en proceso de análisis y mejora.
+La infraestructura está compuesta por varios contenedores Docker interconectados mediante redes internas y gestionados a través de un **proxy inverso Nginx**.
 
-Estas incidencias forman parte del proceso habitual de aprendizaje en administración de sistemas y resolución de problemas en entornos reales.
+### 🔹 Servicios desplegados:
 
-##Funcionalidades implementadas correctamente
--Despliegue completo de Docker Compose
--Configuración de Nginx base
--Base de datos MySQL operativa
--Automatización de backups con cron
--Configuración de certificados SSL
+- **Nginx** → Proxy inverso y gestión de subdominios  
+- **WordPress** → Plataforma web principal  
+- **MySQL** → Base de datos relacional  
+- **phpMyAdmin** → Gestión de base de datos  
+- **Portainer** → Administración de contenedores Docker  
+- **cAdvisor** → Monitorización de recursos del sistema  
 
-##Instalación
+---
 
-git clone
-https://github.com/antoniofsys/proyecto-web-docker.git
+## 🌐 Acceso a servicios
+
+Los servicios se exponen mediante subdominios gestionados por Nginx:
+
+- 🌍 WordPress → http://wordpress.localhost  
+- 🗄️ phpMyAdmin → http://phpmyadmin.localhost  
+- 🐳 Portainer → http://portainer.localhost  
+- 📊 cAdvisor → http://cadvisor.localhost  
+
+---
+
+## ⚙️ Tecnologías utilizadas
+
+- Docker / Docker Compose  
+- Nginx (Reverse Proxy)  
+- MySQL  
+- WordPress  
+- phpMyAdmin  
+- Portainer  
+- cAdvisor  
+- Linux (Ubuntu Server)  
+- Git / GitHub  
+- Cron (automatización de tareas)  
+
+---
+
+## 🔐 Seguridad implementada
+
+- Uso de variables de entorno (.env) para credenciales  
+- Red interna Docker aislada entre servicios  
+- Exposición controlada de puertos  
+- Arquitectura preparada para uso de SSL  
+- Separación lógica de servicios en contenedores  
+
+---
+
+## 🔄 Automatización
+
+- Despliegue completo mediante Docker Compose  
+- Backups automatizados mediante Cron  
+- Gestión centralizada de servicios  
+
+---
+
+## 📊 Monitorización
+
+Se implementa monitorización del sistema mediante:
+
+- cAdvisor → métricas en tiempo real de contenedores (CPU, RAM, red)
+
+---
+
+## 🟢 Estado del proyecto
+
+✔ Infraestructura completamente desplegada  
+✔ Servicios funcionando correctamente  
+✔ Integración mediante proxy inverso  
+✔ Acceso mediante subdominios locales  
+✔ Entorno estable y listo para demostración  
+
+---
+
+## 🛠️ Instalación
+
+```bash
+git clone https://github.com/antoniofsys/proyecto-web-docker.git
 cd proyecto-web-docker
 docker-compose up -d
 
-##Seguridad
--Uso de variables de entorno (.env)
--No exposición innecesaria de puertos
--Configuración de firewall (UFW)
-
-##Problemas y soluciones
-
--Conflictos de puertos -> solucionado cambiando mapeo
--Error en nginx -> revisión de configuración
--Contenedores huérfanos-> docker-compose down --remove-orphans
-
-##Capturas
-
-###Nginx
-![Nginx](img/Nginx.png)
-
-###phpMyAdmin
-![phpMyAdmin](img/phpmyadmin.png)
-
-###Portainer
-![Portainer](img/portainer.png)
-
-###cAdvisor
-![cAdvisor](img/cAdvisor.png)
-
-###Wordpress
-![Wordpress](img/wordpress.png)
-
-##Autor
+## Autor
 Antonio Fernández Sánchez
