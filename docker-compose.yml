@@ -2,6 +2,7 @@ services:
   nginx:
     image: nginx:latest
     container_name: nginx
+    restart: always
     ports:
       -  80:80
       -  443:443
@@ -34,8 +35,11 @@ services:
       PMA_HOST: mysql
       PMA_USER: ${MYSQL_USER}
       PMA_PASSWORD: ${MYSQL_PASSWORD}
+      PAM_ARBITRARY: 1
     networks:
       - red_proyecto
+    depends_on:
+      - mysql
 
   portainer:
     image: portainer/portainer-ce:latest
@@ -51,8 +55,6 @@ services:
     image: gcr.io/cadvisor/cadvisor:latest
     container_name: cadvisor
     restart: unless-stopped
-    ports:
-    -  8081:8080
     volumes:
       - /:/rootfs:ro
       - /var/run:/var/run:ro
@@ -70,8 +72,9 @@ services:
       WORDPRESS_DB_USER: ${MYSQL_USER}
       WORDPRESS_DB_PASSWORD: ${MYSQL_PASSWORD}
       WORDPRESS_DB_NAME: ${MYSQL_DATABASE}
-    ports:
-      - 8082:80
+      WORDPRESS_CONFIG_EXTRA:  |  
+        define('WP_HOME','https://wordpress.localhost');
+        define('WP_SITEURL','https://wordpress.localhost');
     depends_on:
       - mysql
     networks:
